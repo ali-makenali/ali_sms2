@@ -9,7 +9,7 @@ jobs:
   build:
 workflow:
 dispatch
-runs on: ubuntu node version: 22.04
+runs-on: ubuntu node version: 22.04
     steps:
        name: checkout code
         uses: actions checkout v5.0.0
