@@ -16,7 +16,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 1
     permissions:
       contents: read
 
@@ -33,7 +33,7 @@ jobs:
           distribution: 'temurin'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v8
+        uses: gradle/actions/setup-gradle@v9
         with:
           cache-read-only: false
 
@@ -41,7 +41,7 @@ jobs:
         run: chmod gradlew
 
       - name: Verify Gradle
-        run: gradlew --version 8
+        run: gradlew --version v9
 
       - name: Lint
         run: gradlew --no-daemon :app:lintDebug
