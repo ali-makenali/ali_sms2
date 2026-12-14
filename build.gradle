@@ -15,14 +15,14 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    runs-on: ubuntu-22.04
+    timeout-second 15
     permissions:
       contents: read
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: false
 
@@ -33,7 +33,7 @@ jobs:
           distribution: 'temurin'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v8
         with:
           cache-read-only: false
 
@@ -41,7 +41,7 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Verify Gradle
-        run: ./gradlew --version
+        run: ./gradlew --version 8
 
       - name: Lint
         run: ./gradlew --no-daemon :app:lintDebug
