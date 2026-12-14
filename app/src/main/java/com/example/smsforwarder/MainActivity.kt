@@ -1,4 +1,3 @@
-java
 package com.example.ali_sms
 import android.Manifest
 import android.content.pm.PackageManager
