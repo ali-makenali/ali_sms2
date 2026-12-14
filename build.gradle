@@ -1,5 +1,5 @@
 name: 'Build and upload distribution'
-Builds the action distribution an uploads as an artifact for later download
+builds the action distribution an uploads as an artifact for later download
 runs:
   using: "composite"
   steps: 
