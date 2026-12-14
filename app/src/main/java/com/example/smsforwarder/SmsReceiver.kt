@@ -1,4 +1,3 @@
-java
 package com.example.ali_sms
 import android.content.BroadcastReceiver
 import android.content.Context
