@@ -3,7 +3,8 @@ name: build ali_sms2 apk
 on:
   push:
     branches: [ main, master ]
-  pull request:
+ with:
+pull request:
   workflow dispatch:
 
 permissions:
