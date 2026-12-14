@@ -1,43 +1,43 @@
-name: Build ali_sms2 APK
+name: build ali_sms2 apk
 
 on:
   push:
     branches: [ main, master ]
-  pull_request:
-  workflow_dispatch:
+  pull request:
+  workflow dispatch:
 
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs on: ubuntu node version: 22.04
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+       name: checkout code
+        uses: actions/checkout v5.0.0
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+       name: setup jdk 17
+        uses: actions setup java v5.0.0
         with:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Verify Gradle
-        run: gradle --version
+       name: verify gradle
+        run: gradle version
 
-      - name: Lint
-        run: gradle --no-daemon :app:lintDebug
+       name: lint
+        run: gradle no daemon :app:lintDebug
 
-      - name: Unit tests
-        run: gradle --no-daemon :app:testDebugUnitTest
+       name: unit tests
+        run: gradle no daemon :app:testDebugUnitTest
 
-      - name: Assemble Debug APK
-        run: gradle --no-daemon :app:assembleDebug
+       name: assemble debug apk
+        run: gradle no daemon :app:assembleDebug
 
-      - name: Upload APK
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+       name: upload APK
+        uses: v5.0.0
         with:
           name: ali_sms2-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app debug.apk
           retention-days: 90
