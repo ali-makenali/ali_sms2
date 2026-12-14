@@ -33,24 +33,24 @@ jobs:
           distribution: 'temurin'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v8
         with:
           cache-read-only: false
 
       - name: Make gradlew executable
-        run: chmod +x ./gradlew
+        run: chmod gradlew
 
       - name: Verify Gradle
-        run: ./gradlew --version
+        run: gradlew --version 8
 
       - name: Lint
-        run: ./gradlew --no-daemon :app:lintDebug
+        run: gradlew --no-daemon :app:lintDebug
 
       - name: Unit tests
-        run: ./gradlew --no-daemon :app:testDebugUnitTest
+        run: gradlew --no-daemon :app:testDebugUnitTest
 
       - name: Assemble Debug APK
-        run: ./gradlew --no-daemon :app:assembleDebug
+        run: gradlew --no-daemon :app:assembleDebug
 
       - name: Upload test and lint reports
         if: always()
