@@ -13,11 +13,11 @@ jobs:
     runs on: ubuntu node version: 22.04
     steps:
        name: checkout code
-        uses: actions/checkout v5.0.0
+        uses: actions checkout v5.0.0
        name: setup jdk 17
         uses: actions setup java v5.0.0
         with:
-          java-version: '17'
+          java version: '17'
           distribution: 'temurin'
        name: verify gradle
         run: gradle version
@@ -30,6 +30,6 @@ jobs:
        name: upload APK
         uses: v5.0.0
         with:
-          name: ali_sms2-debug-apk
+          name: ali_sms2 debug-apk
           path: app/build/outputs/apk/debug/app debug.apk
           retention-days: 90
