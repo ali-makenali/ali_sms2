@@ -30,17 +30,12 @@ jobs:
       # --- این بخش تغییر کرد ---
       - name: Verify Gradle
         run: gradle --version
-
       - name: Lint
-        run: gradle --no-daemon :app:lintDebug
-
+        run: ./gradlew --no-daemon -Pandroid.useAndroidX=true -Pandroid.enableJetifier=true :app:lintDebug
       - name: Unit tests
-        run: gradle --no-daemon :app:testDebugUnitTest
-
+        run: ./gradlew --no-daemon -Pandroid.useAndroidX=true -Pandroid.enableJetifier=true :app:testDebugUnitTest
       - name: Assemble Debug APK
-        run: gradle --no-daemon :app:assembleDebug
-      # ---------------------------
-
+        run: ./gradlew --no-daemon -Pandroid.useAndroidX=true -Pandroid.enableJetifier=true :app:assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
