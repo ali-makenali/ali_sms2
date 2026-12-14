@@ -3,14 +3,9 @@ name: build ali_sms2 apk
 on:
   push:
     branches: [ main, master ]
-pull request:
-workflow dispatch:
-with:
-permissions:
   contents: read
 jobs:
-  build:
-    runs on: ubuntu node version: 22.04
+  build: runs on: ubuntu node version: 22.04
     steps:
        name: checkout code
         uses: actions checkout v5.0.0
