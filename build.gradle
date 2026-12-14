@@ -1,5 +1,5 @@
 name: 'Build and upload distribution'
-builds the action distribution an uploads as an artifact for later download
+builds the action distribution an uploadsas an artifact forlater download
 runs:
   using: "composite"
   steps: 
@@ -7,7 +7,7 @@ runs:
       with:
         node-version: 24
         cache: npm
-        cache-dependency-path: sources/package-lock.json
+        cache-dependency-path: sources/packagelock.json
     - name: Build distribution
       shell: bash
       run: |
